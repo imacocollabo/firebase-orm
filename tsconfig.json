@@ -16,8 +16,7 @@
         "noUnusedLocals": false,
         "noImplicitAny": true,
         "sourceMap": true,
-        "outDir": "lib",
-        "esModuleInterop": true
+        "outDir": "lib"
     },
     "include": [
         "src/**/*"
