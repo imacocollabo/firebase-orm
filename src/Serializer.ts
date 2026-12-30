@@ -49,10 +49,6 @@ function makeClue(obj: any, parentIdMapper?: ParentIDMapper): ReferenceClue {
     };
 }
 
-function hasOwnProperty<X extends {}, Y extends PropertyKey>(obj: X, prop: Y): obj is X & Record<Y, unknown> {
-    return Object.hasOwn(obj, prop);
-}
-
 export class FirebaseEntitySerializer {
     public static serializeToJSON(
         object: any,
