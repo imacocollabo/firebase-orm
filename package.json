@@ -6,6 +6,7 @@
     "build": "tsc",
     "format": "biome format src *.js --write",
     "lint": "biome lint src *.js --write",
+    "check": "biome check src *.js --write",
     "test": "npm run build && firebase emulators:exec --only firestore \"node --env-file=.env ./node_modules/mocha/bin/mocha lib/spec/*.spec.js\""
   },
   "keywords": [],
