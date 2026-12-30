@@ -60,7 +60,7 @@ export class SnapShotBox {
             }
             return [{ ...{ id: snapshot.id, [documentReferencePath]: snapshot.ref }, ...snapshot.data() }];
         } else if (this.snapshot instanceof firestore.QuerySnapshot || isBrowserOptimizedQuerySnapshot(this.snapshot)) {
-            if (this.snapshot.size == 0) {
+            if (this.snapshot.size === 0) {
                 return [];
             }
             return this.snapshot.docs.map(x => {
@@ -135,7 +135,7 @@ function relationToGroup(relations: string[]) {
 
     for (const relation of relations) {
         const comp = relation.split('.');
-        if (comp.length == 1) {
+        if (comp.length === 1) {
             if (!grouped[comp[0]]) {
                 grouped[comp[0]] = {};
             }

@@ -144,7 +144,7 @@ export function findMeta(Entity: ClassType<unknown>): EntityMetaData {
         return meta;
     }
 
-    const tableInfo = entityMetaInfo.filter(x => x.Entity == Entity)[0];
+    const tableInfo = entityMetaInfo.filter(x => x.Entity === Entity)[0];
     const setting = columnSettings
         .map(x => {
             return {
@@ -152,8 +152,8 @@ export function findMeta(Entity: ClassType<unknown>): EntityMetaData {
                 Entity: x.getEntity(),
             };
         })
-        .filter(x => x.Entity == Entity);
-    const hooks = hookSettings.filter(x => x.getEntity() == Entity).map(x => x.hook);
+        .filter(x => x.Entity === Entity);
+    const hooks = hookSettings.filter(x => x.getEntity() === Entity).map(x => x.hook);
     const metaData = { ...tableInfo, ...{ columns: setting.map(x => x.column), hooks: hooks } };
 
     Reflect.defineMetadata(SYMBOL_KEY, metaData, Entity.prototype, ENTITY_META_DATA_PROP_KEY);
@@ -162,8 +162,8 @@ export function findMeta(Entity: ClassType<unknown>): EntityMetaData {
 }
 
 export function findMetaFromTableName(tableName: string) {
-    const index = entityMetaInfo.findIndex(x => x.tableName == tableName);
-    if (index == -1) {
+    const index = entityMetaInfo.findIndex(x => x.tableName === tableName);
+    if (index === -1) {
         return null;
     }
 
@@ -180,8 +180,8 @@ export function findMetaFromTableName(tableName: string) {
                 Entity: x.getEntity(),
             };
         })
-        .filter(x => x.Entity == info.Entity);
-    const hooks = hookSettings.filter(x => x.getEntity() == info.Entity).map(x => x.hook);
+        .filter(x => x.Entity === info.Entity);
+    const hooks = hookSettings.filter(x => x.getEntity() === info.Entity).map(x => x.hook);
     const metaData = { ...info, ...{ columns: setting.map(x => x.column), hooks: hooks } };
 
     Reflect.defineMetadata(SYMBOL_KEY, metaData, info.Entity.prototype, ENTITY_META_DATA_PROP_KEY);

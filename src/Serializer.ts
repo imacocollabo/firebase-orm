@@ -158,7 +158,7 @@ export class FirebaseEntityDeserializer {
             } else if (Array.isArray(item)) {
                 instance[key] = item.map(x => plainToClass(x, parentIdMapper));
             } else {
-                if (key == referenceCluePath) {
+                if (key === referenceCluePath) {
                     continue;
                 }
 
@@ -200,7 +200,7 @@ function plainToClass(item: any, parentIdMapper?: ParentIDMapper) {
     }
     const child = new (meta.Entity as any)();
     for (const key in item) {
-        if (key == referenceCluePath) {
+        if (key === referenceCluePath) {
             continue;
         }
         if (item[key][referenceCluePath]) {
