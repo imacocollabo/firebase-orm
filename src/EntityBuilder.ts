@@ -1,12 +1,12 @@
 import {
-    findMeta,
-    type ColumnSetting,
-    type ClassType,
-    type EntityMetaData,
+    _ArrayReference,
     _ManyToOneSetting,
     _OneToManySetting,
     _OneToOneSetting,
-    _ArrayReference,
+    type ClassType,
+    type ColumnSetting,
+    type EntityMetaData,
+    findMeta,
     type JoinColumnSetting,
 } from './Entity';
 import { type FetchOption, getRepository } from './Repository';
@@ -14,9 +14,9 @@ import {
     type DocumentData,
     type DocumentReference,
     type DocumentSnapshot,
+    firestore,
     type Query,
     type QuerySnapshot,
-    firestore,
     type Transaction,
 } from './type-mapper';
 
@@ -164,7 +164,7 @@ function groupToRelation(grouped: { [key: string]: any }) {
 }
 
 function hasOwnProperty<X extends {}, Y extends PropertyKey>(obj: X, prop: Y): obj is X & Record<Y, unknown> {
-    return  Object.hasOwn(obj, prop);
+    return Object.hasOwn(obj, prop);
 }
 
 function getName(setting: ColumnSetting | JoinColumnSetting) {

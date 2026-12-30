@@ -1,4 +1,4 @@
-import { Column, PrimaryColumn, FirebaseEntity, OneToOne } from '../../Entity';
+import { Column, FirebaseEntity, OneToOne, PrimaryColumn } from '../../Entity';
 import { Article } from './Article';
 
 @FirebaseEntity('article_stats')

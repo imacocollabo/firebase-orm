@@ -1,4 +1,4 @@
-import { Column, PrimaryColumn, FirebaseEntity, } from '../../Entity';
+import { Column, FirebaseEntity, PrimaryColumn } from '../../Entity';
 
 @FirebaseEntity('categories')
 export class Category {

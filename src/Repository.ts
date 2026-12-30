@@ -1,28 +1,28 @@
 import {
-    findMeta,
-    type ClassType,
-    type EntityMetaData,
+    _ArrayReference,
+    _ColumnSetting,
     _ManyToOneSetting,
     _OneToOneSetting,
-    _ColumnSetting,
-    _ArrayReference,
+    type ClassType,
     callHook,
+    type EntityMetaData,
+    findMeta,
 } from './Entity';
 import {
     buildEntity,
-    type ReferenceWrap,
-    FirestoreReference,
     documentReferencePath,
+    FirestoreReference,
     type QueryPartialEntity,
+    type ReferenceWrap,
 } from './EntityBuilder';
 import { RecordNotFoundError } from './Error';
 import type {
-    Firestore,
     CollectionReference,
-    DocumentReference,
-    Transaction,
     DocumentChangeType,
+    DocumentReference,
+    Firestore,
     Query,
+    Transaction,
 } from './type-mapper';
 
 export type FetchOption = {

@@ -1,11 +1,11 @@
 import * as admin from 'firebase-admin';
 import { addDBToPool, runTransaction, use } from '../Repository';
-import { User } from './entity/User';
-import { ArticleStat } from './entity/ArticleStat';
-import { Article } from './entity/Article';
-import { Category } from './entity/Category';
 import { FirebaseEntityDeserializer, FirebaseEntitySerializer } from '../Serializer';
+import { Article } from './entity/Article';
 import { ArticleComment } from './entity/ArticleComment';
+import { ArticleStat } from './entity/ArticleStat';
+import { Category } from './entity/Category';
+import { User } from './entity/User';
 
 (async () => {
     const serviceAccount = require('../../polyrhythm-dev-example-firebase-adminsdk-ed17d-272223a77d.json');

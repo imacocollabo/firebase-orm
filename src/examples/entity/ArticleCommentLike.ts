@@ -1,4 +1,4 @@
-import { Column, PrimaryColumn, NestedFirebaseEntity } from '../../Entity';
+import { Column, NestedFirebaseEntity, PrimaryColumn } from '../../Entity';
 import { Article } from './Article';
 import { ArticleComment } from './ArticleComment';
 

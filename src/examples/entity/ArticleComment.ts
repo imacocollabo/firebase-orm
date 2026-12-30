@@ -1,4 +1,4 @@
-import { Column, PrimaryColumn, NestedFirebaseEntity } from '../../Entity';
+import { Column, NestedFirebaseEntity, PrimaryColumn } from '../../Entity';
 import { Article } from './Article';
 
 @NestedFirebaseEntity('article_comments', () => Article)

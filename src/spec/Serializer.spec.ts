@@ -1,15 +1,15 @@
 import 'mocha';
-import * as admin from 'firebase-admin';
-import { addDBToPool, runTransaction, use } from '../Repository';
-import { User } from '../examples/entity/User';
-import { ArticleStat } from '../examples/entity/ArticleStat';
-import { Article } from '../examples/entity/Article';
-import { Category } from '../examples/entity/Category';
 import { expect } from 'chai';
-import { ArticleComment } from '../examples/entity/ArticleComment';
-import { FirebaseEntityDeserializer, FirebaseEntitySerializer, referenceCluePath } from '../Serializer';
+import * as admin from 'firebase-admin';
 import { documentReferencePath } from '../EntityBuilder';
+import { Article } from '../examples/entity/Article';
+import { ArticleComment } from '../examples/entity/ArticleComment';
 import { ArticleCommentLike } from '../examples/entity/ArticleCommentLike';
+import { ArticleStat } from '../examples/entity/ArticleStat';
+import { Category } from '../examples/entity/Category';
+import { User } from '../examples/entity/User';
+import { addDBToPool, runTransaction, use } from '../Repository';
+import { FirebaseEntityDeserializer, FirebaseEntitySerializer, referenceCluePath } from '../Serializer';
 import { cleanTables } from './utils';
 
 admin.initializeApp({

@@ -1,19 +1,19 @@
+// biome-ignore lint/style/useImportType: Decorator metadata requires the runtime Timestamp constructor.
+import { firestore } from 'firebase-admin';
 import {
+    AfterLoad,
+    AfterSave,
+    ArrayReference,
+    BeforeSave,
     Column,
-    PrimaryColumn,
     FirebaseEntity,
     ManyToOne,
     OneToOne,
-    ArrayReference,
-    BeforeSave,
-    AfterSave,
-    AfterLoad,
+    PrimaryColumn,
 } from '../../Entity';
 import { ArticleStat } from './ArticleStat';
 import { Category } from './Category';
 import { User } from './User';
-// biome-ignore lint/style/useImportType: Decorator metadata requires the runtime Timestamp constructor.
-import { firestore } from 'firebase-admin';
 
 @FirebaseEntity('articles')
 export class Article {
