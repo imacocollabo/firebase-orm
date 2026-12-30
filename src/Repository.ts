@@ -1,7 +1,7 @@
 import {
     findMeta,
-    ClassType,
-    EntityMetaData,
+    type ClassType,
+    type EntityMetaData,
     _ManyToOneSetting,
     _OneToManySetting,
     _OneToOneSetting,
@@ -11,13 +11,13 @@ import {
 } from './Entity';
 import {
     buildEntity,
-    ReferenceWrap,
+    type ReferenceWrap,
     FirestoreReference,
     documentReferencePath,
-    QueryPartialEntity,
+    type QueryPartialEntity,
 } from './EntityBuilder';
 import { RecordNotFoundError } from './Error';
-import {
+import type {
     Firestore,
     CollectionReference,
     DocumentReference,

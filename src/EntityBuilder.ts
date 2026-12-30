@@ -1,24 +1,24 @@
 import {
     findMeta,
-    ColumnSetting,
-    ClassType,
-    EntityMetaData,
+    type ColumnSetting,
+    type ClassType,
+    type EntityMetaData,
     _ManyToOneSetting,
     _OneToManySetting,
     _OneToOneSetting,
     _ColumnSetting,
     _ArrayReference,
-    JoinColumnSetting,
+    type JoinColumnSetting,
 } from './Entity';
-import { FetchOption, getRepository } from './Repository';
+import { type FetchOption, getRepository } from './Repository';
 import {
-    DocumentData,
-    DocumentReference,
-    DocumentSnapshot,
-    Query,
-    QuerySnapshot,
+    type DocumentData,
+    type DocumentReference,
+    type DocumentSnapshot,
+    type Query,
+    type QuerySnapshot,
     firestore,
-    Transaction,
+    type Transaction,
 } from './type-mapper';
 
 export type ReferenceWrap = DocumentReference | Query;
@@ -165,7 +165,7 @@ function groupToRelation(grouped: { [key: string]: any }) {
 }
 
 function hasOwnProperty<X extends {}, Y extends PropertyKey>(obj: X, prop: Y): obj is X & Record<Y, unknown> {
-    return obj.hasOwnProperty(prop);
+    return  Object.hasOwn(obj, prop);
 }
 
 function getName(setting: ColumnSetting | JoinColumnSetting) {
@@ -327,7 +327,7 @@ async function followHierarchy<T>(params: {
     const results: { [key: string]: any } = {};
 
     switch (params.fetchMode.mode) {
-        case 'ref':
+        case 'ref': {
             const ref = new FirestoreReference(params.fetchMode.reference, params.reference?.transaction);
             const box = await ref.get();
             const unboxed = box.unbox();
@@ -338,8 +338,9 @@ async function followHierarchy<T>(params: {
                 });
             }
             break;
+        }
 
-        case 'single':
+        case 'single': {
             const singleRef = params.fetchMode.reference;
             const singlRepo = getRepository(params.setting.getEntity());
             if (params.reference?.transaction) {
@@ -353,8 +354,9 @@ async function followHierarchy<T>(params: {
                     relations: groupToRelation(params.relations.hierarchy || {}),
                 });
             break;
+        }
 
-        case 'many':
+        case 'many': {
             const manyRepo = getRepository(params.setting.getEntity());
             if (params.reference?.transaction) {
                 manyRepo.setTransaction(params.reference?.transaction);
@@ -367,8 +369,9 @@ async function followHierarchy<T>(params: {
                     relations: groupToRelation(params.relations.hierarchy || {}),
                 });
             break;
+        }
 
-        case 'array':
+        case 'array': {
             const refs = params.fetchMode.references.map(
                 ref => new FirestoreReference(ref, params.reference?.transaction),
             );
@@ -387,6 +390,7 @@ async function followHierarchy<T>(params: {
                 }),
             );
             break;
+        }
     }
 
     return results;

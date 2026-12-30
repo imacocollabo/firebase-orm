@@ -12,6 +12,7 @@ import {
 import { ArticleStat } from './ArticleStat';
 import { Category } from './Category';
 import { User } from './User';
+// biome-ignore lint/style/useImportType: Decorator metadata requires the runtime Timestamp constructor.
 import { firestore } from 'firebase-admin';
 
 @FirebaseEntity('articles')

@@ -1,6 +1,6 @@
 import 'mocha';
 import * as admin from 'firebase-admin';
-import { addDBToPool, getRepository, Repository, runTransaction, takeDBFromPool, use } from '../Repository';
+import { addDBToPool, getRepository, type Repository, runTransaction, takeDBFromPool, use } from '../Repository';
 import { User } from '../examples/entity/User';
 import { ArticleStat } from '../examples/entity/ArticleStat';
 import { Article } from '../examples/entity/Article';
@@ -424,7 +424,7 @@ describe('Repository test', async () => {
         async function saveTestData(repos: Repository<User>[]) {
             let i = 1;
             for (const repo of repos) {
-                let user = new User();
+                const user = new User();
                 user.id = getRandomIntString();
                 user.name = 'test-user' + i.toString();
                 user.age = 30;
@@ -474,7 +474,7 @@ describe('Repository test', async () => {
                     async result => {
                         const type = result.type;
                         switch (phase) {
-                            case 1:
+                            case 1: {
                                 expect(type).eq('added');
                                 const user = result.item;
                                 expect(user?.articles.length).eq(1);
@@ -483,6 +483,7 @@ describe('Repository test', async () => {
                                 phase++;
                                 evm.emit(phase.toString(), result.item);
                                 break;
+                            }
 
                             case 2:
                                 expect(type).eq('modified');

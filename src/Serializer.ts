@@ -1,13 +1,13 @@
-import { ClassType, EntityMetaData, findMeta, findMetaFromTableName, _ColumnSetting } from './Entity';
+import { type ClassType, EntityMetaData, findMeta, findMetaFromTableName, _ColumnSetting } from './Entity';
 import { documentReferencePath } from './EntityBuilder';
 import {
     getCurrentDB,
     getRepository,
     makeNestedCollectionReference,
-    ParentIDMapper,
+    type ParentIDMapper,
     _getDocumentReference,
 } from './Repository';
-import { DocumentReference } from './type-mapper';
+import type { DocumentReference } from './type-mapper';
 
 type ReferenceClue = {
     collection: string;
@@ -56,7 +56,7 @@ function makeClue(obj: any, parentIdMapper?: ParentIDMapper): ReferenceClue {
 }
 
 function hasOwnProperty<X extends {}, Y extends PropertyKey>(obj: X, prop: Y): obj is X & Record<Y, unknown> {
-    return obj.hasOwnProperty(prop);
+    return  Object.hasOwn(obj, prop);
 }
 
 export class FirebaseEntitySerializer {
