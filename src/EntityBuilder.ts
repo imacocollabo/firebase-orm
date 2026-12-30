@@ -126,7 +126,7 @@ export class RelationNotFoundError extends Error {
     }
 
     public toString() {
-        return this.name + ': ' + this.message;
+        return `${this.name}: ${this.message}`;
     }
 }
 
@@ -156,7 +156,7 @@ function groupToRelation(grouped: { [key: string]: any }) {
         let relationKey = key;
         const childKey = groupToRelation(grouped[key])[0];
         if (childKey) {
-            relationKey += '.' + childKey;
+            relationKey += `.${childKey}`;
         }
         keys.push(relationKey);
     }
