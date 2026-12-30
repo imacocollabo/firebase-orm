@@ -204,7 +204,7 @@ function createUpdatingParams(meta: EntityMetaData, resource: any, paramsForUpda
     return updatingParams;
 }
 
-export type ParentIDMapper = (Entity: Function) => string;
+export type ParentIDMapper = (Entity: ClassType<unknown>) => string;
 
 export class Repository<T extends { id: string }> {
     constructor(

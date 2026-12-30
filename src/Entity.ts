@@ -2,6 +2,7 @@ import 'reflect-metadata';
 
 export declare type ClassType<T> = {
     new (...args: any[]): T;
+    readonly name: string;
 };
 
 export type ColumOption = {
@@ -18,7 +19,7 @@ export type DateOption = {
 
 export interface ColumnSetting {
     propertyKey: string;
-    columnType?: Function;
+    columnType?: ClassType<unknown>;
     option?: { name?: string };
 }
 
@@ -39,7 +40,7 @@ export class _PrimaryColumnSetting implements ColumnSetting {
 export class _ColumnSetting implements ColumnSetting {
     constructor(
         public propertyKey: string,
-        public columnType: Function,
+        public columnType: ClassType<unknown>,
         public option?: ColumOption,
     ) {}
 }
@@ -94,18 +95,18 @@ export class _HookFunction {
 }
 
 const hookSettings: {
-    getEntity: () => Function;
+    getEntity: () => ClassType<unknown>;
     hook: _HookFunction;
 }[] = [];
 
-function addHooks(getEntity: () => Function, hook: _HookFunction) {
+function addHooks(getEntity: () => ClassType<unknown>, hook: _HookFunction) {
     hookSettings.push({ getEntity, hook });
 }
 
 export type EntityMetaInfo = {
     tableName: string;
-    Entity: Function;
-    parentEntityGetters?: (() => Function)[];
+    Entity: ClassType<unknown>;
+    parentEntityGetters?: (() => ClassType<unknown>)[];
 };
 
 export function callHook(meta: EntityMetaData, resource: any, timing: HookTiming) {
@@ -130,14 +131,14 @@ export type EntityColumnInfo = {
 export type EntityMetaData = EntityMetaInfo & EntityColumnInfo & { hooks: _HookFunction[] };
 
 const entityMetaInfo: EntityMetaInfo[] = [];
-const columnSettings: { getEntity: () => Function; column: ColumnSetting | JoinColumnSetting }[] = [];
+const columnSettings: { getEntity: () => ClassType<unknown>; column: ColumnSetting | JoinColumnSetting }[] = [];
 const entityMetaData: { [key: string]: EntityMetaData } = {};
 
 const SYMBOL_KEY = Symbol('__firebase_orm_symbol__');
 const ENTITY_META_DATA_PROP_KEY = 'entityMetaData';
 
 // having side effects getter
-export function findMeta(Entity: Function): EntityMetaData {
+export function findMeta(Entity: ClassType<unknown>): EntityMetaData {
     const meta = Reflect.getMetadata(SYMBOL_KEY, Entity.prototype, ENTITY_META_DATA_PROP_KEY);
     if (meta) {
         return meta;
@@ -188,7 +189,7 @@ export function findMetaFromTableName(tableName: string) {
     return metaData;
 }
 
-function addColumnSettings(getEntity: () => Function, setting: ColumnSetting | JoinColumnSetting) {
+function addColumnSettings(getEntity: () => ClassType<unknown>, setting: ColumnSetting | JoinColumnSetting) {
     columnSettings.push({
         getEntity: getEntity,
         column: setting,
@@ -263,7 +264,7 @@ export function AfterLoad<T>(options?: DateOption) {
 }
 
 export function FirebaseEntity(tableName: string) {
-    return (constructor: Function) => {
+    return (constructor: ClassType<unknown>) => {
         entityMetaInfo.push({
             tableName: tableName,
             Entity: constructor,
@@ -271,18 +272,8 @@ export function FirebaseEntity(tableName: string) {
     };
 }
 
-// export function NestedFirebaseEntity<T>(parentEntityGetter: () => ClassType<T>, tableName: string) {
-//     return (constructor: Function) => {
-//         entityMetaInfo.push({
-//             tableName: tableName,
-//             Entity: constructor,
-//             parentEntityGetter: parentEntityGetter
-//         });
-//     }
-// }
-
-export function NestedFirebaseEntity(tableName: string, ...parentEntityGetters: (() => Function)[]) {
-    return (constructor: Function) => {
+export function NestedFirebaseEntity(tableName: string, ...parentEntityGetters: (() => ClassType<unknown>)[]) {
+    return (constructor: ClassType<unknown>) => {
         entityMetaInfo.push({
             tableName: tableName,
             Entity: constructor,
