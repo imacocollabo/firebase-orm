@@ -204,7 +204,7 @@ describe('FirebaseEntitySerializer and FirebaseEntityDeserializer test', async (
             const [_article, _1, _2, _3] = await getInitialData();
 
             const serialized = FirebaseEntitySerializer.serializeToJSONString(_article);
-            expect(typeof serialized == 'string').to.be.true;
+            expect(typeof serialized === 'string').to.be.true;
             const article = FirebaseEntityDeserializer.deserializeFromJSONString(Article, serialized);
             expect(article.id).eq(_article.id);
         });

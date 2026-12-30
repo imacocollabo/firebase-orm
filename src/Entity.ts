@@ -1,5 +1,4 @@
 import 'reflect-metadata';
-import { _getDocumentReference } from './Repository';
 
 export declare type ClassType<T> = {
     new (...args: any[]): T;

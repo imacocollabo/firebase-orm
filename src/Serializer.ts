@@ -1,8 +1,7 @@
-import { type ClassType, EntityMetaData, findMeta, findMetaFromTableName, _ColumnSetting } from './Entity';
+import { type ClassType, findMeta, findMetaFromTableName, _ColumnSetting } from './Entity';
 import { documentReferencePath } from './EntityBuilder';
 import {
     getCurrentDB,
-    getRepository,
     makeNestedCollectionReference,
     type ParentIDMapper,
     _getDocumentReference,

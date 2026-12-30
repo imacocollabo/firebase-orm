@@ -6,7 +6,6 @@ import {
     _ManyToOneSetting,
     _OneToManySetting,
     _OneToOneSetting,
-    _ColumnSetting,
     _ArrayReference,
     type JoinColumnSetting,
 } from './Entity';

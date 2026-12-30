@@ -3,7 +3,6 @@ import {
     type ClassType,
     type EntityMetaData,
     _ManyToOneSetting,
-    _OneToManySetting,
     _OneToOneSetting,
     _ColumnSetting,
     _ArrayReference,

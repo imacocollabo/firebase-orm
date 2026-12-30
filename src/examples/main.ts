@@ -1,5 +1,5 @@
 import * as admin from 'firebase-admin';
-import { addDBToPool, getCurrentDB, getRepository, runTransaction, use } from '../Repository';
+import { addDBToPool, runTransaction, use } from '../Repository';
 import { User } from './entity/User';
 import { ArticleStat } from './entity/ArticleStat';
 import { Article } from './entity/Article';
@@ -19,7 +19,7 @@ import { ArticleComment } from './entity/ArticleComment';
     addDBToPool('default', db);
     use('default');
 
-    const [article, comment] = await runTransaction(async manager => {
+    const [article] = await runTransaction(async manager => {
         const user = new User();
         user.name = 'test-user';
         await manager.getRepository(User).save(user);

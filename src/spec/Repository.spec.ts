@@ -6,7 +6,7 @@ import { ArticleStat } from '../examples/entity/ArticleStat';
 import { Article } from '../examples/entity/Article';
 import { Category } from '../examples/entity/Category';
 import { expect } from 'chai';
-import { EventEmitter } from 'events';
+import { EventEmitter } from 'node:events';
 import { ArticleComment } from '../examples/entity/ArticleComment';
 import { PureReference } from '..';
 import { RecordNotFoundError } from '../Error';
@@ -303,7 +303,7 @@ describe('Repository test', async () => {
 
                     throw new Error('rollback');
                 });
-            } catch (e) {
+            } catch {
                 const users = await getRepository(User).fetchAll();
                 const articles = await getRepository(Article).fetchAll();
                 expect(users.length).eq(0);
@@ -323,7 +323,7 @@ describe('Repository test', async () => {
                     await manager.getRepository(User).delete(user!);
                     throw new Error('rollback');
                 });
-            } catch (e) {
+            } catch {
                 const user = await getRepository(User).fetchOneById(userId);
                 expect(user?.id).eq(userId);
             }
@@ -426,7 +426,7 @@ describe('Repository test', async () => {
             for (const repo of repos) {
                 const user = new User();
                 user.id = getRandomIntString();
-                user.name = 'test-user' + i.toString();
+                user.name = `test-user${i.toString()}`;
                 user.age = 30;
                 await repo.save(user);
                 i++;
