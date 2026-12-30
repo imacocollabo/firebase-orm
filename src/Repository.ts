@@ -68,7 +68,7 @@ export class Fetcher<T> {
         }
         const results: T[] = [];
         for (const data of docs) {
-            const resource = await buildEntity(this.meta, data, this.ref, options as any);
+            const resource = await buildEntity(this.meta, data, this.ref, options);
             callHook(this.meta, resource, 'afterLoad');
             results.push(resource);
         }
@@ -87,7 +87,7 @@ export class Fetcher<T> {
                         id: (ref.ref as DocumentReference).id,
                     });
                 } else {
-                    const resource = await buildEntity(this.meta, unoboxed[0], ref, options as any);
+                    const resource = await buildEntity(this.meta, unoboxed[0], ref, options);
                     callHook(this.meta, resource, 'afterLoad');
                     callback({
                         type: change.type,
