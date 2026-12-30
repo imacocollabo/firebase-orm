@@ -356,7 +356,7 @@ export function makeNestedCollectionReference(meta: EntityMetaData, parentIdMapp
         }
     }
     if (!ref) {
-        throw new Error(`${this.Entity} is not NestedFirebaseEntity`);
+        throw new Error(`${meta.Entity.name} is not NestedFirebaseEntity`);
     }
     return ref.collection(meta.tableName);
 }
